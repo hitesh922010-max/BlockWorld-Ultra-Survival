@@ -22,4 +22,3 @@ jobs:
         run: |
           unzip -q BlockWorld_Ultra_Survival_Starter.zip -d game
           find game -name project.godot
-          
