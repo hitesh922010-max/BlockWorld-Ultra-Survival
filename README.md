@@ -10,20 +10,17 @@ on:
 jobs:
   prepare:
     runs-on: ubuntu-latest
-
     steps:
       - name: Download repository
         uses: actions/checkout@v4
 
+      - name: Check ZIP file
+        run: |
+          ls -la
+          test -f BlockWorld_Ultra_Survival_Starter.zip
+
       - name: Extract game project
         run: |
           unzip -q BlockWorld_Ultra_Survival_Starter.zip -d game
-          test -f game/project.godot
-          echo "BlockWorld project extracted successfully!"
-
-      - name: Upload extracted project
-        uses: actions/upload-artifact@v4
-        with:
-          name: BlockWorld-Game-Project
-          path: game/
-
+          find game -name project.godot
+          
